@@ -1,0 +1,127 @@
+/* Compact & Professional Script View */
+.script-display {
+    padding: 10px 0 !important;
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.script-line {
+    margin-bottom: 0 !important;
+    border-left: 4px solid transparent;
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+    background: transparent !important;
+    border-radius: 0 !important;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.script-line:hover,
+.script-line.active {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-left-color: var(--primary);
+}
+
+.script-line.active {
+    background: rgba(0, 242, 255, 0.05) !important;
+}
+
+/* Timeline/Timestamp Component */
+.line-meta {
+    min-width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.timestamp-badge {
+    font-size: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--primary);
+    background: rgba(0, 242, 255, 0.1);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Content Component */
+.line-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.original-text {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+}
+
+.romaji {
+    font-size: 15px;
+    color: var(--primary);
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 1.5px;
+    /* Pronunciation-friendly spacing */
+    line-height: 1.6;
+    opacity: 0.9;
+    font-weight: 500;
+    text-transform: lowercase;
+}
+
+.translation {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    font-style: italic;
+    margin-top: 4px;
+    border-left: 2px solid rgba(255, 255, 255, 0.1);
+    padding-left: 12px;
+}
+
+/* Action Visibility */
+.line-actions {
+    opacity: 0;
+    transition: opacity 0.2s;
+    display: flex;
+    gap: 12px;
+}
+
+.script-line:hover .line-actions,
+.script-line.active .line-actions {
+    opacity: 1;
+}
+
+/* Remove old card artifacts */
+.script-line::before {
+    display: none !important;
+}
+
+.character-label {
+    display: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .script-line {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .line-meta {
+        min-width: 50px;
+    }
+
+    .original-text {
+        font-size: 18px;
+    }
+
+    .romaji {
+        font-size: 13px;
+    }
+}
